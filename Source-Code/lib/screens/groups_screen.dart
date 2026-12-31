@@ -30,6 +30,9 @@ class TravelGroup {
   final String description;
   final int colorValue;
   final List<GroupMember> members;
+  final String upcomingTrip;
+  final String tripDates;
+  final String meetingPoint;
 
   const TravelGroup({
     required this.id,
@@ -37,7 +40,12 @@ class TravelGroup {
     required this.description,
     required this.colorValue,
     required this.members,
+    this.upcomingTrip = 'Weekend Scenic Drive',
+    this.tripDates = 'Flexible Dates',
+    this.meetingPoint = 'City Center',
   });
+
+  bool get isJoined => members.any((m) => m.name == 'You');
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -45,6 +53,9 @@ class TravelGroup {
         'description': description,
         'colorValue': colorValue,
         'members': members.map((m) => m.toJson()).toList(),
+        'upcomingTrip': upcomingTrip,
+        'tripDates': tripDates,
+        'meetingPoint': meetingPoint,
       };
 
   factory TravelGroup.fromJson(Map<String, dynamic> json) => TravelGroup(
@@ -55,6 +66,9 @@ class TravelGroup {
         members: (json['members'] as List)
             .map((e) => GroupMember.fromJson(e as Map<String, dynamic>))
             .toList(),
+        upcomingTrip: (json['upcomingTrip'] as String?) ?? 'Weekend Scenic Drive',
+        tripDates: (json['tripDates'] as String?) ?? 'Flexible Dates',
+        meetingPoint: (json['meetingPoint'] as String?) ?? 'City Center',
       );
 }
 
@@ -111,6 +125,9 @@ class _GroupsScreenState extends State<GroupsScreen> {
           name: 'West Coast Cruisers',
           description: 'Weekend coastal drives, coffee stops, and sunset views.',
           colorValue: 0xFF0F4C5C,
+          upcomingTrip: 'San Francisco → Big Sur → Monterey',
+          tripDates: 'May 14 – May 17',
+          meetingPoint: 'Golden Gate Vista Point',
           members: [
             GroupMember(name: 'Maya Lin', role: 'Organizer & Driver'),
             GroupMember(name: 'Leo Vance', role: 'Navigator'),
@@ -122,6 +139,9 @@ class _GroupsScreenState extends State<GroupsScreen> {
           name: 'National Park Explorers',
           description: 'Camping, trailheads, and stargazing across the parks.',
           colorValue: 0xFFE36414,
+          upcomingTrip: 'Zion → Bryce Canyon Loop',
+          tripDates: 'Jun 6 – Jun 9',
+          meetingPoint: 'Springdale Visitor Center',
           members: [
             GroupMember(name: 'Priya Nair', role: 'Camp Lead'),
             GroupMember(name: 'Noah Brooks', role: 'Photographer'),
@@ -273,6 +293,125 @@ class _GroupsScreenState extends State<GroupsScreen> {
     );
   }
 
+  Future<void> _showGroupDetailsAndJoin(int index) async {
+    final group = _groups[index];
+    final color = Color(group.colorValue);
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: color.withValues(alpha: 0.14),
+                  child: Icon(Icons.groups_rounded, color: color),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    group.name,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(group.description, style: const TextStyle(fontSize: 14)),
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Upcoming Trip Details',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Icon(Icons.route_rounded, size: 16, color: color),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(group.upcomingTrip)),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(Icons.date_range_rounded, size: 16, color: color),
+                      const SizedBox(width: 8),
+                      Text(group.tripDates),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(Icons.location_on_rounded, size: 16, color: color),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text('Meet at: ${group.meetingPoint}')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: group.isJoined
+                    ? null
+                    : () async {
+                        final updated = TravelGroup(
+                          id: group.id,
+                          name: group.name,
+                          description: group.description,
+                          colorValue: group.colorValue,
+                          upcomingTrip: group.upcomingTrip,
+                          tripDates: group.tripDates,
+                          meetingPoint: group.meetingPoint,
+                          members: [
+                            ...group.members,
+                            const GroupMember(name: 'You', role: 'Member'),
+                          ],
+                        );
+                        setState(() => _groups[index] = updated);
+                        await _persist();
+                        if (ctx.mounted) Navigator.of(ctx).pop();
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Joined ${group.name}!')),
+                          );
+                        }
+                      },
+                icon: Icon(
+                  group.isJoined
+                      ? Icons.check_circle_rounded
+                      : Icons.group_add_rounded,
+                ),
+                label: Text(
+                  group.isJoined ? 'Already Joined' : 'Join Group & Trip',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -342,6 +481,12 @@ class _GroupsScreenState extends State<GroupsScreen> {
                                       ),
                                     ),
                                   ],
+                                ),
+                              ),
+                              FilledButton.tonal(
+                                onPressed: () => _showGroupDetailsAndJoin(index),
+                                child: Text(
+                                  group.isJoined ? 'Joined' : 'Join Trip',
                                 ),
                               ),
                             ],
