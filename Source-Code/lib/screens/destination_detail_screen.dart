@@ -1,5 +1,36 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../theme/app_theme.dart';
+
+class DestinationReview {
+  final String reviewer;
+  final int rating;
+  final String comment;
+  final String dateLabel;
+
+  const DestinationReview({
+    required this.reviewer,
+    required this.rating,
+    required this.comment,
+    required this.dateLabel,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'reviewer': reviewer,
+        'rating': rating,
+        'comment': comment,
+        'dateLabel': dateLabel,
+      };
+
+  factory DestinationReview.fromJson(Map<String, dynamic> json) =>
+      DestinationReview(
+        reviewer: json['reviewer'] as String,
+        rating: json['rating'] as int,
+        comment: json['comment'] as String,
+        dateLabel: json['dateLabel'] as String,
+      );
+}
 
 class DestinationDetailData {
   final String name;
@@ -39,7 +70,7 @@ class DestinationDetailData {
   });
 }
 
-class DestinationDetailScreen extends StatelessWidget {
+class DestinationDetailScreen extends StatefulWidget {
   final DestinationDetailData destination;
   final VoidCallback onStartTrip;
 
@@ -50,7 +81,154 @@ class DestinationDetailScreen extends StatelessWidget {
   });
 
   @override
+  State<DestinationDetailScreen> createState() =>
+      _DestinationDetailScreenState();
+}
+
+class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
+  List<DestinationReview> _reviews = [];
+
+  String get _storageKey => 'dest_reviews_${widget.destination.name}';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadReviews();
+  }
+
+  Future<void> _loadReviews() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_storageKey);
+    if (raw != null && raw.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(raw) as List<dynamic>;
+        if (!mounted) return;
+        setState(() {
+          _reviews = decoded
+              .map((e) => DestinationReview.fromJson(e as Map<String, dynamic>))
+              .toList();
+        });
+        return;
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    setState(() {
+      _reviews = [
+        const DestinationReview(
+          reviewer: 'Elena R.',
+          rating: 5,
+          comment: 'Unforgettable views and super smooth roads!',
+          dateLabel: '2 days ago',
+        ),
+        const DestinationReview(
+          reviewer: 'Marcus C.',
+          rating: 4,
+          comment: 'Great stops along the way. Start early to beat traffic.',
+          dateLabel: 'Last week',
+        ),
+      ];
+    });
+    await _persistReviews();
+  }
+
+  Future<void> _persistReviews() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _storageKey,
+      jsonEncode(_reviews.map((r) => r.toJson()).toList()),
+    );
+  }
+
+  Future<void> _showWriteReviewSheet() async {
+    final nameCtrl = TextEditingController(text: 'You');
+    final commentCtrl = TextEditingController();
+    int selectedRating = 5;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModalState) => Padding(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            8,
+            20,
+            MediaQuery.of(ctx).viewInsets.bottom + 24,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Write a Review',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: List.generate(5, (i) {
+                  final star = i + 1;
+                  return IconButton(
+                    onPressed: () => setModalState(() => selectedRating = star),
+                    icon: Icon(
+                      star <= selectedRating
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
+                      color: AppTheme.warmAmber,
+                      size: 32,
+                    ),
+                  );
+                }),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: nameCtrl,
+                decoration: const InputDecoration(labelText: 'Your Name'),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: commentCtrl,
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  labelText: 'Your Feedback',
+                  hintText: 'Share road tips, favorite stops, or highlights...',
+                ),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () async {
+                    final comment = commentCtrl.text.trim();
+                    if (comment.isEmpty) return;
+                    final newReview = DestinationReview(
+                      reviewer: nameCtrl.text.trim().isEmpty
+                          ? 'Traveller'
+                          : nameCtrl.text.trim(),
+                      rating: selectedRating,
+                      comment: comment,
+                      dateLabel: 'Just now',
+                    );
+                    setState(() => _reviews.insert(0, newReview));
+                    await _persistReviews();
+                    if (ctx.mounted) Navigator.of(ctx).pop();
+                  },
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    child: Text('Submit Review'),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final destination = widget.destination;
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -315,13 +493,80 @@ class DestinationDetailScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(height: 22),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Reviews & Ratings',
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                    ),
+                    TextButton.icon(
+                      onPressed: _showWriteReviewSheet,
+                      icon: const Icon(Icons.rate_review_outlined, size: 18),
+                      label: const Text('Write Review'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                for (final rev in _reviews) ...[
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                rev.reviewer,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14.5,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Row(
+                                children: List.generate(
+                                  5,
+                                  (i) => Icon(
+                                    i < rev.rating
+                                        ? Icons.star_rounded
+                                        : Icons.star_border_rounded,
+                                    color: AppTheme.warmAmber,
+                                    size: 16,
+                                  ),
+                                ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                rev.dateLabel,
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  color: Colors.black45,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            rev.comment,
+                            style: const TextStyle(fontSize: 13.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
               ]),
             ),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: onStartTrip,
+        onPressed: widget.onStartTrip,
         icon: const Icon(Icons.add_road_rounded),
         label: const Text('Start This Trip'),
       ),
