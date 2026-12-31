@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/trip_models.dart';
 import '../state/trip_store.dart';
 import '../theme/app_theme.dart';
+import 'budget_planner_screen.dart';
 import 'destination_detail_screen.dart';
 import 'trip_detail_screen.dart';
 
@@ -404,6 +405,20 @@ class _TravelHeroHeader extends StatelessWidget {
                         ),
                       ),
                       const Spacer(),
+                      IconButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const BudgetPlannerScreen(),
+                            ),
+                          );
+                        },
+                        tooltip: 'Budget Planner',
+                        icon: const Icon(
+                          Icons.calculate_rounded,
+                          color: Colors.white,
+                        ),
+                      ),
                       IconButton(
                         onPressed: onOpenTrips,
                         tooltip: 'My Trips',
