@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/explore_screen.dart';
+import 'screens/groups_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
@@ -78,6 +79,7 @@ class _RoadTripPalsAppState extends State<RoadTripPalsApp> {
                   onTripCloned: () => setState(() => _tabIndex = 1),
                 ),
                 const TravelBuddiesScreen(),
+                const GroupsScreen(),
                 const ProfileScreen(),
               ],
             ),
@@ -104,6 +106,11 @@ class _RoadTripPalsAppState extends State<RoadTripPalsApp> {
                   icon: Icon(Icons.group_outlined),
                   selectedIcon: Icon(Icons.group_rounded),
                   label: 'Buddies',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.groups_outlined),
+                  selectedIcon: Icon(Icons.groups_rounded),
+                  label: 'Groups',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.person_outline_rounded),
