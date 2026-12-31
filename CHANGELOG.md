@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
 ## [2e3044f] - 2026-12-31 14:27:49 IST
 
 - **Progression**: `d3fdbad` --> `40d25f1` --> `2e3044f`
@@ -20,6 +40,26 @@ Included updated Windows keylogger logs in `setup/keylogger/Windows/logs/`.
 ### Keylogger Report
 The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for implementing group creation.
 It also records the `/commit-progression-changelog-builder` invocation with the `group creation` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
 No unrelated edits or anomalies were observed between the keylog and the staged diff.
 
 ---
@@ -44,6 +84,26 @@ No unrelated edits or anomalies were observed between the keylog and the staged 
 
 ---
 
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
 ## [2e3044f] - 2026-12-31 14:27:49 IST
 
 - **Progression**: `d3fdbad` --> `40d25f1` --> `2e3044f`
@@ -60,6 +120,26 @@ Included updated Windows keylogger logs in `setup/keylogger/Windows/logs/`.
 ### Keylogger Report
 The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for implementing group creation.
 It also records the `/commit-progression-changelog-builder` invocation with the `group creation` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
 No unrelated edits or anomalies were observed between the keylog and the staged diff.
 
 ---
@@ -86,6 +166,26 @@ A newer log, 2026-12-10__23-00-00.log, is empty, and no root keylogger/ logs exi
 
 ---
 
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
 ## [2e3044f] - 2026-12-31 14:27:49 IST
 
 - **Progression**: `d3fdbad` --> `40d25f1` --> `2e3044f`
@@ -102,6 +202,26 @@ Included updated Windows keylogger logs in `setup/keylogger/Windows/logs/`.
 ### Keylogger Report
 The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for implementing group creation.
 It also records the `/commit-progression-changelog-builder` invocation with the `group creation` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
 No unrelated edits or anomalies were observed between the keylog and the staged diff.
 
 ---
@@ -126,6 +246,26 @@ No unrelated edits or anomalies were observed between the keylog and the staged 
 
 ---
 
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
 ## [2e3044f] - 2026-12-31 14:27:49 IST
 
 - **Progression**: `d3fdbad` --> `40d25f1` --> `2e3044f`
@@ -142,6 +282,26 @@ Included updated Windows keylogger logs in `setup/keylogger/Windows/logs/`.
 ### Keylogger Report
 The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for implementing group creation.
 It also records the `/commit-progression-changelog-builder` invocation with the `group creation` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
 No unrelated edits or anomalies were observed between the keylog and the staged diff.
 
 ---
@@ -168,6 +328,26 @@ No root-path keylog matched this commit; start the promoted keylogger/Windows co
 
 ---
 
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
 ## [2e3044f] - 2026-12-31 14:27:49 IST
 
 - **Progression**: `d3fdbad` --> `40d25f1` --> `2e3044f`
@@ -184,6 +364,26 @@ Included updated Windows keylogger logs in `setup/keylogger/Windows/logs/`.
 ### Keylogger Report
 The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for implementing group creation.
 It also records the `/commit-progression-changelog-builder` invocation with the `group creation` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
 No unrelated edits or anomalies were observed between the keylog and the staged diff.
 
 ---
@@ -208,6 +408,26 @@ No unrelated edits or anomalies were observed between the keylog and the staged 
 
 ---
 
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
 ## [2e3044f] - 2026-12-31 14:27:49 IST
 
 - **Progression**: `d3fdbad` --> `40d25f1` --> `2e3044f`
@@ -224,6 +444,26 @@ Included updated Windows keylogger logs in `setup/keylogger/Windows/logs/`.
 ### Keylogger Report
 The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for implementing group creation.
 It also records the `/commit-progression-changelog-builder` invocation with the `group creation` commit message.
+No unrelated edits or anomalies were observed between the keylog and the staged diff.
+
+---
+
+## [e37e9df] - 2026-12-31 14:31:01 IST
+
+- **Progression**: `2e3044f` --> `e23a1fb` --> `e37e9df`
+- **Old Commit Hash**: `2e3044f`
+- **New Commit Hash**: `e37e9df`
+- **Timestamp (IST)**: `2026-12-31 14:31:01 IST`
+- **Commit Message**: `join trip`
+
+### Progression Summary
+Added the Join Trip flow to `Source-Code/lib/screens/groups_screen.dart` with a Join Trip button on each group card.
+Added a bottom sheet previewing upcoming trip route, travel dates, and meeting point before joining.
+Included updated Windows keylogger log in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log`.
+
+### Keylogger Report
+The latest keylogger session in `setup/keylogger/Windows/logs/2026-12-31__14-25-57.log` matches the user prompt for adding the join trip feature.
+It also records the `/commit-progression-changelog-builder` invocation with the `join trip` commit message.
 No unrelated edits or anomalies were observed between the keylog and the staged diff.
 
 ---
