@@ -5,6 +5,7 @@ import '../state/trip_store.dart';
 import '../theme/app_theme.dart';
 import 'budget_planner_screen.dart';
 import 'destination_detail_screen.dart';
+import 'notifications_screen.dart';
 import 'trip_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -529,6 +530,20 @@ class _TravelHeroHeader extends StatelessWidget {
                         ),
                       ),
                       const Spacer(),
+                      IconButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const NotificationsScreen(),
+                            ),
+                          );
+                        },
+                        tooltip: 'Notifications',
+                        icon: const Icon(
+                          Icons.notifications_outlined,
+                          color: Colors.white,
+                        ),
+                      ),
                       IconButton(
                         onPressed: () {
                           Navigator.of(context).push(
