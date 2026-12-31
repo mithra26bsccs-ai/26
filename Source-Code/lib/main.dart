@@ -4,6 +4,7 @@ import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/splash_screen.dart';
+import 'screens/travel_buddies_screen.dart';
 import 'screens/trips_screen.dart';
 import 'state/trip_store.dart';
 import 'theme/app_theme.dart';
@@ -76,6 +77,7 @@ class _RoadTripPalsAppState extends State<RoadTripPalsApp> {
                   store: _store,
                   onTripCloned: () => setState(() => _tabIndex = 1),
                 ),
+                const TravelBuddiesScreen(),
                 const ProfileScreen(),
               ],
             ),
@@ -97,6 +99,11 @@ class _RoadTripPalsAppState extends State<RoadTripPalsApp> {
                   icon: Icon(Icons.explore_outlined),
                   selectedIcon: Icon(Icons.explore_rounded),
                   label: 'Explore',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.group_outlined),
+                  selectedIcon: Icon(Icons.group_rounded),
+                  label: 'Buddies',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.person_outline_rounded),
