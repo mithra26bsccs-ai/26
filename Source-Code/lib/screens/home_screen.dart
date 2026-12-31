@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/trip_models.dart';
 import '../state/trip_store.dart';
 import '../theme/app_theme.dart';
@@ -21,9 +22,36 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const _favKey = 'favourite_destinations_v1';
   String _selectedOption = 'All';
   String _searchQuery = '';
   final _searchCtrl = TextEditingController();
+  Set<String> _favourites = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFavourites();
+  }
+
+  Future<void> _loadFavourites() async {
+    final prefs = await SharedPreferences.getInstance();
+    final list = prefs.getStringList(_favKey) ?? [];
+    if (!mounted) return;
+    setState(() => _favourites = list.toSet());
+  }
+
+  Future<void> _toggleFavourite(String name) async {
+    setState(() {
+      if (_favourites.contains(name)) {
+        _favourites.remove(name);
+      } else {
+        _favourites.add(name);
+      }
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_favKey, _favourites.toList());
+  }
 
   @override
   void dispose() {
@@ -208,6 +236,100 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Padding(
               padding: EdgeInsets.fromLTRB(20, 22, 20, 12),
               child: Text(
+                'Favourite Places',
+                style: TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
+                ),
+              ),
+            ),
+          ),
+          if (_favourites.isEmpty)
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                child: Text(
+                  'Tap the heart icon on any destination to save it here.',
+                  style: TextStyle(fontSize: 13, color: Colors.black54),
+                ),
+              ),
+            )
+          else
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 112,
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  scrollDirection: Axis.horizontal,
+                  itemCount: _destinations
+                      .where((d) => _favourites.contains(d.name))
+                      .length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 12),
+                  itemBuilder: (context, index) {
+                    final fav = _destinations
+                        .where((d) => _favourites.contains(d.name))
+                        .toList()[index];
+                    return Container(
+                      width: 185,
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: fav.colors),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Icon(fav.icon, color: Colors.white, size: 22),
+                              GestureDetector(
+                                onTap: () => _toggleFavourite(fav.name),
+                                child: const Icon(
+                                  Icons.favorite_rounded,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                fav.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              Text(
+                                fav.region,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 11.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(20, 22, 20, 12),
+              child: Text(
                 'Popular Destinations',
                 style: TextStyle(
                   fontSize: 19,
@@ -248,6 +370,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   final dest = filtered[index];
                   return _DestinationCard(
                     destination: dest,
+                    isFavourite: _favourites.contains(dest.name),
+                    onToggleFavourite: () => _toggleFavourite(dest.name),
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute(
@@ -491,11 +615,15 @@ class _TravelBackdropPainter extends CustomPainter {
 
 class _DestinationCard extends StatelessWidget {
   final _PopularDestination destination;
+  final bool isFavourite;
+  final VoidCallback onToggleFavourite;
   final VoidCallback onTap;
   final VoidCallback onStartTrip;
 
   const _DestinationCard({
     required this.destination,
+    required this.isFavourite,
+    required this.onToggleFavourite,
     required this.onTap,
     required this.onStartTrip,
   });
@@ -579,6 +707,16 @@ class _DestinationCard extends StatelessWidget {
                         ),
                       ),
                     ],
+                  ),
+                ),
+                const SizedBox(width: 4),
+                IconButton(
+                  onPressed: onToggleFavourite,
+                  icon: Icon(
+                    isFavourite
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    color: Colors.white,
                   ),
                 ),
               ],
