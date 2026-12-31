@@ -15,6 +15,9 @@ class DestinationDetailData {
   final String bestTimeToVisit;
   final String roadTips;
   final String permitInfo;
+  final String temperature;
+  final String weatherCondition;
+  final IconData weatherIcon;
 
   const DestinationDetailData({
     required this.name,
@@ -30,6 +33,9 @@ class DestinationDetailData {
     required this.bestTimeToVisit,
     required this.roadTips,
     required this.permitInfo,
+    this.temperature = '22°C / 72°F',
+    this.weatherCondition = 'Sunny & Clear',
+    this.weatherIcon = Icons.wb_sunny_rounded,
   });
 }
 
@@ -138,6 +144,59 @@ class DestinationDetailScreen extends StatelessWidget {
                     const SizedBox(width: 6),
                     Chip(label: Text(destination.duration)),
                   ],
+                ),
+                const SizedBox(height: 16),
+                Card(
+                  color: AppTheme.primaryTeal.withValues(alpha: 0.08),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 24,
+                          backgroundColor:
+                              AppTheme.warmAmber.withValues(alpha: 0.20),
+                          child: Icon(
+                            destination.weatherIcon,
+                            color: AppTheme.sunsetOrange,
+                            size: 28,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Current Weather',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black54,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                destination.weatherCondition,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          destination.temperature,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: AppTheme.primaryTeal,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 const Text(
