@@ -24,7 +24,7 @@ class _TripDetailScreenState extends State<TripDetailScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 5, vsync: this);
     _tabController.addListener(() => setState(() {}));
   }
 
@@ -63,10 +63,12 @@ class _TripDetailScreenState extends State<TripDetailScreen>
             ],
             bottom: TabBar(
               controller: _tabController,
+              isScrollable: true,
               labelColor: AppTheme.primaryTeal,
               indicatorColor: AppTheme.sunsetOrange,
               tabs: const [
                 Tab(icon: Icon(Icons.place_rounded), text: 'Stops'),
+                Tab(icon: Icon(Icons.calendar_today_rounded), text: 'Schedule'),
                 Tab(icon: Icon(Icons.group_rounded), text: 'Pals'),
                 Tab(icon: Icon(Icons.receipt_long_rounded), text: 'Split'),
                 Tab(icon: Icon(Icons.checklist_rounded), text: 'Pack'),
@@ -77,6 +79,7 @@ class _TripDetailScreenState extends State<TripDetailScreen>
             controller: _tabController,
             children: [
               _StopsTab(trip: trip, store: widget.store),
+              _ScheduleTab(trip: trip),
               _PalsTab(trip: trip, store: widget.store),
               _ExpensesTab(trip: trip, store: widget.store),
               _PackingTab(trip: trip, store: widget.store),
@@ -94,15 +97,16 @@ class _TripDetailScreenState extends State<TripDetailScreen>
   void _handleFab(BuildContext context, RoadTrip trip) {
     switch (_tabController.index) {
       case 0:
+      case 1:
         _showAddStopSheet(context, trip);
         break;
-      case 1:
+      case 2:
         _showAddPalSheet(context, trip);
         break;
-      case 2:
+      case 3:
         _showAddExpenseSheet(context, trip);
         break;
-      case 3:
+      case 4:
         _showAddChecklistSheet(context, trip);
         break;
     }
@@ -492,6 +496,84 @@ class _StopsTab extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _ScheduleTab extends StatelessWidget {
+  final RoadTrip trip;
+  const _ScheduleTab({required this.trip});
+
+  @override
+  Widget build(BuildContext context) {
+    if (trip.stops.isEmpty) {
+      return const Center(
+        child: Text('No scheduled activities yet. Tap + to add one!'),
+      );
+    }
+
+    final Map<String, List<TripStop>> grouped = {};
+    for (final stop in trip.stops) {
+      final day = stop.timeLabel.contains('•')
+          ? stop.timeLabel.split('•').first.trim()
+          : 'Day 1';
+      grouped.putIfAbsent(day, () => []).add(stop);
+    }
+
+    final days = grouped.keys.toList();
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+      children: [
+        Card(
+          color: AppTheme.primaryTeal.withValues(alpha: 0.08),
+          child: ListTile(
+            leading: const Icon(
+              Icons.date_range_rounded,
+              color: AppTheme.primaryTeal,
+            ),
+            title: Text(
+              trip.dateRange,
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+            subtitle: Text('${trip.routeLabel} • ${trip.distanceKm} km'),
+          ),
+        ),
+        const SizedBox(height: 14),
+        for (final day in days) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8, top: 4),
+            child: Text(
+              day,
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.primaryTeal,
+              ),
+            ),
+          ),
+          for (final item in grouped[day]!) ...[
+            Card(
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: item.type.color.withValues(alpha: 0.14),
+                  child: Icon(item.type.icon, color: item.type.color),
+                ),
+                title: Text(
+                  item.title,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  '${item.timeLabel} • ${item.location}${item.notes.isNotEmpty ? '\n${item.notes}' : ''}',
+                ),
+                isThreeLine: item.notes.isNotEmpty,
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          const SizedBox(height: 6),
+        ],
+      ],
     );
   }
 }
