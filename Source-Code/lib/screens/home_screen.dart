@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/trip_models.dart';
 import '../state/trip_store.dart';
 import '../theme/app_theme.dart';
+import 'destination_detail_screen.dart';
 import 'trip_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -246,6 +247,39 @@ class _HomeScreenState extends State<HomeScreen> {
                   final dest = filtered[index];
                   return _DestinationCard(
                     destination: dest,
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => DestinationDetailScreen(
+                            destination: DestinationDetailData(
+                              name: dest.name,
+                              region: dest.region,
+                              category: dest.category,
+                              distanceKm: dest.distanceKm,
+                              duration: dest.duration,
+                              rating: dest.rating,
+                              description: dest.highlight,
+                              colors: dest.colors,
+                              icon: dest.icon,
+                              attractions: [
+                                '${dest.name} Overlook',
+                                '${dest.region} Scenic Trail',
+                                'Local Roadside Diner',
+                              ],
+                              bestTimeToVisit: 'Spring & Autumn (Mild weather)',
+                              roadTips:
+                                  'Fuel up before remote stretches; download offline maps.',
+                              permitInfo:
+                                  'Check local park day-pass requirements.',
+                            ),
+                            onStartTrip: () {
+                              Navigator.of(context).pop();
+                              _startTripFromDestination(context, dest);
+                            },
+                          ),
+                        ),
+                      );
+                    },
                     onStartTrip: () => _startTripFromDestination(context, dest),
                   );
                 },
@@ -442,10 +476,12 @@ class _TravelBackdropPainter extends CustomPainter {
 
 class _DestinationCard extends StatelessWidget {
   final _PopularDestination destination;
+  final VoidCallback onTap;
   final VoidCallback onStartTrip;
 
   const _DestinationCard({
     required this.destination,
+    required this.onTap,
     required this.onStartTrip,
   });
 
@@ -453,7 +489,9 @@ class _DestinationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: Column(
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
@@ -581,6 +619,7 @@ class _DestinationCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }
