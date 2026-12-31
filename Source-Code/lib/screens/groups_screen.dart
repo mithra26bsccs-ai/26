@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../theme/app_theme.dart';
+import 'group_chat_screen.dart';
 
 class GroupMember {
   final String name;
@@ -483,6 +484,22 @@ class _GroupsScreenState extends State<GroupsScreen> {
                                   ],
                                 ),
                               ),
+                              IconButton.outlined(
+                                tooltip: 'Group Chat',
+                                onPressed: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          GroupChatScreen(group: group),
+                                    ),
+                                  );
+                                },
+                                icon: const Icon(
+                                  Icons.chat_bubble_outline_rounded,
+                                  size: 18,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
                               FilledButton.tonal(
                                 onPressed: () => _showGroupDetailsAndJoin(index),
                                 child: Text(
